@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Propuesta Comunidad Digital — Sistema Comunidad Emprendedores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --color-bg:#f5f4f0;--color-surface:#f9f8f5;--color-surface-2:#ffffff;
+  --color-surface-offset:#edeae4;--color-divider:#dbd8d2;--color-border:#d0cdc6;
+  --color-text:#1e1c16;--color-text-muted:#6b6960;--color-text-faint:#b0aea8;
+  --color-text-inverse:#f9f8f4;
+  --color-primary:#1a6b5e;--color-primary-hover:#135248;
+  --color-primary-highlight:#d0e8e4;
+  --color-accent:#c8873a;--color-accent-hover:#a96a25;
+  --color-success:#2e7d32;--color-success-highlight:#d4edda;
+  --color-warning:#b45309;--color-warning-highlight:#fef3c7;
+  --radius-sm:0.375rem;--radius-md:0.625rem;--radius-lg:0.875rem;
+  --radius-xl:1.25rem;--radius-full:9999px;
+  --shadow-sm:0 1px 3px rgba(30,28,22,0.07);
+  --shadow-md:0 4px 14px rgba(30,28,22,0.09);
+  --shadow-lg:0 12px 40px rgba(30,28,22,0.13);
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-body:'Plus Jakarta Sans','Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:1rem;color:var(--color-text);background:var(--color-bg);line-height:1.6}
+h1,h2,h3,h4{line-height:1.2}
+
+.site-header{position:sticky;top:0;z-index:50;background:var(--color-surface);border-bottom:1px solid var(--color-divider);backdrop-filter:blur(12px);padding:0.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--color-text)}
+.logo-mark{width:36px;height:36px;color:var(--color-primary)}
+.logo-text{font-family:var(--font-display);font-size:1.2rem}
+.logo-text span{color:var(--color-primary)}
+.badge{font-size:0.75rem;font-weight:600;letter-spacing:0.04em;padding:0.25rem 0.75rem;border-radius:var(--radius-full);background:var(--color-primary-highlight);color:var(--color-primary);border:1px solid rgba(26,107,94,0.2)}
+
+.hero{background:var(--color-surface);border-bottom:1px solid var(--color-divider);padding:clamp(2.5rem,6vw,5rem) 1.5rem;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);background:rgba(200,135,58,0.1);padding:0.35rem 1rem;border-radius:var(--radius-full);border:1px solid rgba(200,135,58,0.25);margin-bottom:1.25rem}
+.hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);color:var(--color-text);margin-bottom:0.75rem}
+.hero h1 em{color:var(--color-primary);font-style:italic}
+.hero-sub{font-size:1.05rem;color:var(--color-text-muted);max-width:54ch;margin:0 auto 2rem}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;font-size:0.85rem;color:var(--color-text-muted)}
+.hero-meta span{display:flex;align-items:center;gap:0.4rem}
+.hero-meta strong{color:var(--color-text)}
+
+.main{max-width:780px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+
+.section-card{background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);margin-bottom:1.75rem;overflow:hidden}
+.section-header{padding:1.25rem 1.5rem 1rem;border-bottom:1px solid var(--color-divider);display:flex;align-items:center;gap:0.875rem}
+.section-num{width:36px;height:36px;border-radius:var(--radius-full);background:var(--color-primary);color:var(--color-text-inverse);font-weight:700;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-header h2{font-family:var(--font-display);font-size:1.3rem;color:var(--color-text)}
+.section-body{padding:1.25rem 1.5rem}
+.section-body p{color:var(--color-text-muted);margin-bottom:1rem;font-size:0.95rem}
+.section-body p strong{color:var(--color-text)}
+
+.pain-list{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem}
+.pain-item{display:flex;align-items:flex-start;gap:0.75rem;padding:0.75rem 1rem;background:rgba(200,135,58,0.06);border:1px solid rgba(200,135,58,0.18);border-radius:var(--radius-md)}
+.pain-icon{font-size:1rem;flex-shrink:0;margin-top:0.1rem}
+.pain-text{font-size:0.9rem;color:var(--color-text)}
+.pain-text strong{color:var(--color-accent)}
+.pain-sub{font-size:0.8rem;color:var(--color-text-muted);margin-top:0.2rem}
+
+.module-grid{display:flex;flex-direction:column;gap:0.875rem}
+.module-card{border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden}
+.module-card-header{display:flex;align-items:center;gap:0.75rem;padding:0.875rem 1.1rem;background:var(--color-surface-offset);border-bottom:1px solid var(--color-divider)}
+.module-icon{width:34px;height:34px;border-radius:var(--radius-md);background:var(--color-primary-highlight);color:var(--color-primary);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.module-card-header h3{font-size:0.95rem;font-weight:700;color:var(--color-text)}
+.module-card-body{padding:0.875rem 1.1rem}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:0.45rem}
+.check-list li{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.875rem;color:var(--color-text-muted)}
+.check-list li::before{content:"✓";color:var(--color-primary);font-weight:700;flex-shrink:0;margin-top:0.05rem}
+.note-box{margin-top:1rem;padding:0.875rem 1rem;background:var(--color-primary-highlight);border:1px solid rgba(26,107,94,0.25);border-radius:var(--radius-md);font-size:0.825rem;color:var(--color-primary)}
+.warning-box{margin-top:1rem;padding:0.875rem 1rem;background:var(--color-warning-highlight);border:1px solid rgba(180,83,9,0.25);border-radius:var(--radius-md);font-size:0.825rem;color:var(--color-warning)}
+.addon-box{margin-top:1rem;padding:0.875rem 1rem;background:rgba(200,135,58,0.07);border:1px solid rgba(200,135,58,0.25);border-radius:var(--radius-md);font-size:0.825rem;color:var(--color-accent)}
+
+.invest-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem;margin-bottom:1.25rem}
+.invest-card{padding:1.1rem 1.25rem;background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-lg);text-align:center}
+.invest-label{font-size:0.75rem;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem}
+.invest-amount{font-family:var(--font-display);font-size:1.7rem;color:var(--color-primary);font-weight:700}
+.invest-note{font-size:0.75rem;color:var(--color-text-faint);margin-top:0.3rem}
+
+.compare-table{width:100%;border-collapse:collapse;font-size:0.875rem;margin-bottom:1rem}
+.compare-table th{text-align:left;padding:0.625rem 0.875rem;background:var(--color-surface-offset);color:var(--color-text-muted);font-size:0.75rem;letter-spacing:0.05em;text-transform:uppercase;border-bottom:1px solid var(--color-divider)}
+.compare-table td{padding:0.625rem 0.875rem;border-bottom:1px solid var(--color-divider);color:var(--color-text)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr.highlight-row td{font-weight:700;background:var(--color-primary-highlight);color:var(--color-primary);font-size:0.95rem}
+.compare-table tr.accent-row td{font-weight:600;background:rgba(200,135,58,0.08);color:var(--color-accent)}
+.price-col{text-align:right;font-weight:600}
+
+.income-grid{display:flex;flex-direction:column;gap:0.875rem;margin-bottom:1rem}
+.income-card{display:flex;gap:1rem;padding:1rem 1.1rem;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-offset)}
+.income-badge{min-width:48px;height:48px;border-radius:var(--radius-md);background:var(--color-primary-highlight);color:var(--color-primary);font-weight:700;font-size:0.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-align:center;line-height:1.2}
+.income-card h4{font-size:0.95rem;font-weight:700;color:var(--color-text);margin-bottom:0.3rem}
+.income-card p{font-size:0.85rem;color:var(--color-text-muted);max-width:none}
+.success-box{padding:0.875rem 1rem;background:var(--color-success-highlight);border:1px solid rgba(46,125,50,0.2);border-radius:var(--radius-md);font-size:0.875rem;color:var(--color-success);margin-top:0.5rem}
+.success-box strong{color:var(--color-success)}
+.scale-box{margin-top:1rem;padding:1rem 1.25rem;background:linear-gradient(135deg,rgba(26,107,94,0.08),rgba(26,107,94,0.03));border:1.5px solid rgba(26,107,94,0.2);border-radius:var(--radius-lg);font-size:0.9rem;color:var(--color-text-muted)}
+.scale-box strong{color:var(--color-primary);font-size:1rem}
+
+.timeline{display:flex;flex-direction:column}
+.tl-item{display:grid;grid-template-columns:56px 1fr;gap:0 1rem}
+.tl-left{display:flex;flex-direction:column;align-items:center;padding-top:0.5rem}
+.tl-dot{width:38px;height:38px;border-radius:var(--radius-full);background:var(--color-primary-highlight);border:2px solid var(--color-primary);color:var(--color-primary);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;text-align:center;line-height:1.1}
+.tl-dot.final{background:var(--color-primary);color:var(--color-text-inverse)}
+.tl-connector{width:2px;flex:1;background:var(--color-divider);margin:0.3rem 0}
+.tl-right{padding:0.5rem 0 1.25rem}
+.tl-phase{font-size:0.7rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-accent);margin-bottom:0.2rem}
+.tl-title{font-size:0.95rem;font-weight:700;color:var(--color-text);margin-bottom:0.2rem}
+.tl-desc{font-size:0.85rem;color:var(--color-text-muted)}
+
+.legal-card{background:var(--color-warning-highlight);border:1.5px solid rgba(180,83,9,0.3);border-radius:var(--radius-xl);padding:1.5rem;margin-bottom:1.75rem}
+.legal-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem}
+.legal-icon{width:40px;height:40px;border-radius:var(--radius-full);background:rgba(180,83,9,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.legal-header h2{font-family:var(--font-display);font-size:1.2rem;color:var(--color-warning)}
+.legal-list{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.legal-item{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.875rem;color:var(--color-warning)}
+.legal-item::before{content:"⚠️";flex-shrink:0}
+.legal-note{margin-top:1rem;font-size:0.825rem;color:var(--color-warning);font-style:italic}
+
+.cta-section{background:var(--color-primary);border-radius:var(--radius-xl);padding:2.5rem 2rem;text-align:center;margin-bottom:2rem}
+.cta-section h2{font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.25rem);color:var(--color-text-inverse);margin-bottom:0.875rem}
+.cta-section p{color:rgba(249,248,245,0.82);max-width:48ch;margin:0 auto 1.5rem;font-size:0.95rem}
+.cta-box{background:rgba(249,248,245,0.12);border:1px solid rgba(249,248,245,0.2);border-radius:var(--radius-lg);padding:1.1rem 1.5rem;margin-bottom:1.75rem;font-size:0.9rem;color:rgba(249,248,245,0.9);font-style:italic;line-height:1.6}
+.cta-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-bottom:1rem}
+.btn-wa{display:inline-flex;align-items:center;gap:0.6rem;background:#25D366;color:#fff;font-weight:700;font-size:0.95rem;padding:0.875rem 1.75rem;border-radius:var(--radius-full);text-decoration:none;transition:opacity 0.2s}
+.btn-wa:hover{opacity:0.9}
+.btn-email{display:inline-flex;align-items:center;gap:0.6rem;background:rgba(249,248,245,0.15);color:var(--color-text-inverse);font-weight:600;font-size:0.9rem;padding:0.875rem 1.75rem;border-radius:var(--radius-full);text-decoration:none;border:1px solid rgba(249,248,245,0.3);transition:opacity 0.2s}
+.btn-email:hover{opacity:0.85}
+.cta-agent{font-size:0.8rem;color:rgba(249,248,245,0.6);margin-top:0.5rem}
+
+.site-footer{border-top:1px solid var(--color-divider);padding:1.5rem;text-align:center;font-size:0.8rem;color:var(--color-text-faint);background:var(--color-surface)}
+
+@media(max-width:520px){
+  .invest-grid{grid-template-columns:1fr}
+  .hero-meta{flex-direction:column;align-items:center}
+  .section-body{padding:1rem}
+  .cta-buttons{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#" class="logo">
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="8" fill="currentColor" fill-opacity="0.12"/>
+      <path d="M10 18C10 13.58 13.58 10 18 10s8 3.58 8 8-3.58 8-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M18 14v4l3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="logo-text">Carlos Luis<span> Giménez</span></span>
+  </a>
+  <span class="badge">Automatización Digital</span>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">🚀 Propuesta Grupal — Comunidad Digital</div>
+  <h1>El Sistema que Necesita<br/><em>Comunidad Emprendedores</em></h1>
+  <p class="hero-sub">Una plataforma centralizada para toda la comunidad, con sistema propio para cada miembro — activo en 30 días.</p>
+  <div class="hero-meta">
+    <span>👑 <strong>Líder:</strong> Yuderkys Navarro</span>
+    <span>👥 <strong>Comunidad:</strong> Emprendedores</span>
+    <span>📅 <strong>Fecha:</strong> Abril 2026</span>
+    <span>👤 <strong>Preparado por:</strong> Carlos Luis Giménez</span>
+  </div>
+</section>
+
+<main class="main">
+
+  <!-- 01 EL PROBLEMA -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <h2>La Situación Actual de la Comunidad</h2>
+    </div>
+    <div class="section-body">
+      <p>La Comunidad Emprendedores tiene algo valioso: <strong>miembros activos, eventos presenciales y clases online semanales.</strong> El problema es que todo funciona de forma desorganizada, individual y sin sistema. Cada miembro hace lo suyo por su cuenta y los leads se pierden en el camino.</p>
+      <ul class="pain-list">
+        <li class="pain-item"><span class="pain-icon">📢</span><div><div class="pain-text"><strong>Publicidad individual sin sistema centralizado</strong></div><div class="pain-sub">Cada quien hace lo suyo — sin coordinación, sin seguimiento, sin resultados medibles</div></div></li>
+        <li class="pain-item"><span class="pain-icon">💸</span><div><div class="pain-text"><strong>Sin sistema de captación ni registro automatizado</strong></div><div class="pain-sub">Los interesados no tienen dónde registrarse ni cómo recibir información automática</div></div></li>
+        <li class="pain-item"><span class="pain-icon">🌐</span><div><div class="pain-text"><strong>Sin presencia digital centralizada</strong></div><div class="pain-sub">No hay una página que represente a la comunidad y capte leads de forma automática</div></div></li>
+        <li class="pain-item"><span class="pain-icon">📋</span><div><div class="pain-text"><strong>Sin CRM ni seguimiento de prospectos</strong></div><div class="pain-sub">Los leads llegan y se pierden — nadie sabe quién está a cargo de cada uno</div></div></li>
+        <li class="pain-item"><span class="pain-icon">📧</span><div><div class="pain-text"><strong>Sin comunicación masiva organizada</strong></div><div class="pain-sub">Avisos de clases y eventos se envían de forma manual, uno por uno</div></div></li>
+        <li class="pain-item"><span class="pain-icon">👥</span><div><div class="pain-text"><strong>Sin sistema para escalar la comunidad</strong></div><div class="pain-sub">Sin herramientas claras, crecer se convierte en caos difícil de gestionar</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 02 LA SOLUCIÓN -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <h2>La Solución: Ecosistema Digital para tu Comunidad</h2>
+    </div>
+    <div class="section-body">
+      <p>Una sola plataforma que centraliza todo para la comunidad y le da a cada miembro <strong>su propio sistema personalizado</strong> — sin pagar múltiples herramientas.</p>
+      <div class="module-grid">
+
+        <div class="module-card">
+          <div class="module-card-header">
+            <div class="module-icon">🏛️</div>
+            <h3>Central de la Comunidad Emprendedores</h3>
+          </div>
+          <div class="module-card-body">
+            <ul class="check-list">
+              <li>Landing page principal de la comunidad para captación de leads</li>
+              <li>Formulario de registro para eventos y sesiones</li>
+              <li>CRM centralizado donde llegan y se gestionan todos los leads</li>
+              <li>Envío automático de correo de confirmación al registrarse en un evento</li>
+              <li>Pagos y cobros directos a cuenta bancaria o link de pago</li>
+            </ul>
+            <div class="note-box">🔄 <strong>Round Robin:</strong> Los leads se asignan automáticamente de forma rotativa y equitativa entre los miembros activos. Si un miembro no responde en el tiempo definido, el lead se reasigna. 100% automático.</div>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-card-header">
+            <div class="module-icon">👤</div>
+            <h3>Mini-Sistema Individual por Miembro</h3>
+          </div>
+          <div class="module-card-body">
+            <ul class="check-list">
+              <li>Sub-cuenta propia en la plataforma — independiente y personalizada</li>
+              <li>Landing page personal con su nombre, foto, servicio y contacto</li>
+              <li>CRM individual con todos sus leads asignados y su historial</li>
+              <li>Calendario de citas automatizado con su link personal</li>
+              <li>Número de WhatsApp personal conectado — los prospectos le escriben directamente</li>
+              <li>Notificación inmediata cuando llega un nuevo lead asignado</li>
+              <li>Pipeline visual para gestionar su proceso de ventas propio</li>
+            </ul>
+            <div class="addon-box">💬 <strong>¿Quieres automatizar tu WhatsApp?</strong> Si un miembro desea activar mensajes automáticos, secuencias y envíos masivos vía WhatsApp API, tiene un costo adicional de aproximadamente <strong>$26 USD/mes</strong> que asume directamente cada miembro. No es obligatorio para arrancar.</div>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-card-header">
+            <div class="module-icon">📧</div>
+            <h3>Comunicación por Correo para la Comunidad</h3>
+          </div>
+          <div class="module-card-body">
+            <ul class="check-list">
+              <li>Correo configurado en la cuenta de cada miembro para envíos propios</li>
+              <li>Envíos masivos de información a toda la base de leads registrados</li>
+              <li>Recordatorios automáticos de sesiones y clases semanales</li>
+              <li>Avisos de eventos, noticias y novedades de la comunidad</li>
+              <li>Cada miembro puede enviar desde su propio correo a sus propios leads</li>
+            </ul>
+            <div class="addon-box">🚀 <strong>¿Quieres más automatización?</strong> Si se desea habilitar área de miembros con acceso controlado, pagos recurrentes y renovaciones automáticas, es una automatización aparte que se puede agregar en una fase posterior.</div>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-card-header">
+            <div class="module-icon">📅</div>
+            <h3>Gestión de Eventos y Clases</h3>
+          </div>
+          <div class="module-card-body">
+            <ul class="check-list">
+              <li>Envío masivo de información de eventos a toda la base de contactos vía correo</li>
+              <li>Recordatorios automáticos de clases semanales por correo</li>
+              <li>Recordatorios de eventos presenciales por correo configurado</li>
+              <li>Cada miembro gestiona sus propios avisos desde su cuenta</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+      <div class="warning-box">⚠️ <strong>Una sola plataforma reemplaza todo:</strong> CRM, landing pages, registro de leads, envíos masivos por correo y gestión de calendario — sin pagar múltiples herramientas por separado.</div>
+    </div>
+  </div>
+
+  <!-- 03 INVERSIÓN -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <h2>Inversión por Miembro — Dividida y Accesible</h2>
+    </div>
+    <div class="section-body">
+      <p>El costo total del sistema se divide entre todos los miembros de la comunidad para que <strong>ninguno sienta el impacto como una inversión grande.</strong></p>
+
+      <div class="invest-grid">
+        <div class="invest-card">
+          <div class="invest-label">🔧 Setup por persona</div>
+          <div class="invest-amount">$250 USD</div>
+          <div class="invest-note">Pago único — tu sistema completo configurado y listo</div>
+        </div>
+        <div class="invest-card">
+          <div class="invest-label">⚙️ Mantenimiento mensual</div>
+          <div class="invest-amount">$45 USD</div>
+          <div class="invest-note">Plataforma activa + soporte técnico incluido</div>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead><tr><th>Concepto</th><th class="price-col">Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Setup e implementación completa de tu sub-cuenta</td><td class="price-col">$250 USD (único)</td></tr>
+          <tr><td>Mantenimiento mensual de plataforma</td><td class="price-col">$45 USD/mes</td></tr>
+          <tr><td>Landing page personal incluida</td><td class="price-col">✅ Incluido</td></tr>
+          <tr><td>CRM individual con pipeline</td><td class="price-col">✅ Incluido</td></tr>
+          <tr><td>Calendario automatizado</td><td class="price-col">✅ Incluido</td></tr>
+          <tr><td>Correo configurado para envíos masivos</td><td class="price-col">✅ Incluido</td></tr>
+          <tr><td>WhatsApp personal conectado</td><td class="price-col">✅ Sin costo extra</td></tr>
+          <tr><td>Leads distribuidos automáticamente</td><td class="price-col">✅ Incluido</td></tr>
+          <tr class="accent-row"><td>WhatsApp API (automatización avanzada — opcional)</td><td class="price-col">~$26 USD/mes adicional</td></tr>
+          <tr class="accent-row"><td>Costo de integración WhatsApp API</td><td class="price-col">A convenir</td></tr>
+          <tr class="highlight-row"><td>✅ Total mensual base por miembro</td><td class="price-col">$45 USD/mes</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note-box">
+        🔒 <strong>Condición para arrancar:</strong> Se requiere un mínimo de <strong>8 miembros confirmados</strong> para cubrir los costos de sistemas y licencias. El setup total debe estar cancelado en su totalidad antes de iniciar la implementación. Esto garantiza que todos arrancan juntos el mismo día. <strong>Sin pago completo no se activa ninguna sub-cuenta.</strong>
+      </div>
+
+      <div style="margin-top:0.875rem">
+        <div class="warning-box" style="margin-top:0">💡 <strong>$45/mes = $1.50 al día.</strong> Menos que cualquier publicidad en Instagram que hacen hoy de forma individual y sin resultados medibles. A cambio obtienes un sistema completo que trabaja por ti las 24 horas.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 LO QUE GENERA -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <h2>Lo que Genera el Sistema para Comunidad Emprendedores</h2>
+    </div>
+    <div class="section-body">
+      <p>Una vez activo el sistema, <strong>la comunidad puede crecer, organizarse y monetizarse de múltiples formas</strong> con la misma plataforma.</p>
+      <div class="income-grid">
+        <div class="income-card">
+          <div class="income-badge">🎯<br/>01</div>
+          <div>
+            <h4>Captación organizada y automática de leads</h4>
+            <p>La landing central captura interesados 24/7 y los distribuye equitativamente entre los miembros — sin esfuerzo manual.</p>
+          </div>
+        </div>
+        <div class="income-card">
+          <div class="income-badge">📧<br/>02</div>
+          <div>
+            <h4>Comunicación masiva profesional</h4>
+            <p>Avisos de clases, eventos y novedades llegan a toda la base de contactos con un solo clic — sin escribir uno por uno.</p>
+          </div>
+        </div>
+        <div class="income-card">
+          <div class="income-badge">📅<br/>03</div>
+          <div>
+            <h4>Registro y confirmación de eventos automatizada</h4>
+            <p>Los interesados se registran solos, reciben su confirmación automáticamente y son recordados antes del evento.</p>
+          </div>
+        </div>
+        <div class="income-card">
+          <div class="income-badge">👤<br/>04</div>
+          <div>
+            <h4>Cada miembro con su propio sistema de ventas</h4>
+            <p>Su landing, su CRM, su calendario y sus leads propios — cada emprendedor opera de forma profesional e independiente.</p>
+          </div>
+        </div>
+        <div class="income-card">
+          <div class="income-badge">🚀<br/>05</div>
+          <div>
+            <h4>Base para escalar sin límites</h4>
+            <p>El sistema es modular. Cuando la comunidad esté lista, se pueden agregar membresías pagadas, área de cursos, pagos automáticos y mucho más — sin cambiar de plataforma.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale-box">
+        <strong>🔑 Todo es escalable y automatizable.</strong><br/><br/>
+        Este sistema es la base de un ecosistema digital que crece contigo. Hoy empiezas con captación de leads, correos y CRM. Mañana puedes agregar cobros automáticos, área de miembros, cursos online, WhatsApp masivo y mucho más — todo dentro de la misma plataforma, sin migrar datos ni pagar nuevas herramientas. <strong>Construyes una vez y escalas para siempre.</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 PLAN 30 DÍAS -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <h2>Plan de Implementación — 30 Días</h2>
+    </div>
+    <div class="section-body">
+      <p>Cada fase tiene su espacio para construir, revisar y ajustar antes de avanzar. <strong>Al día 30, todo el ecosistema está activo, probado y en manos de la comunidad.</strong></p>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">Día 0</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">Confirmación</div><div class="tl-title">Llamada de arranque + pago completo</div><div class="tl-desc">Revisamos accesos, objetivos y recopilamos datos de todos los miembros vía formulario de onboarding</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">1–3</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">Fundamentos</div><div class="tl-title">Configuración base y estructura central</div><div class="tl-desc">Cuenta principal, dominio, marca de la comunidad y primera sub-cuenta modelo completa</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">4–7</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">Presencia Digital</div><div class="tl-title">Landing central + formulario de registro</div><div class="tl-desc">Landing page de la comunidad, formulario de captación de leads y página de registro de eventos con confirmación automática por correo</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">8–10</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">CRM Central</div><div class="tl-title">Pipeline + distribución Round Robin</div><div class="tl-desc">CRM centralizado configurado con asignación automática y equitativa de leads entre los miembros activos</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">11–13</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">Correos</div><div class="tl-title">Sistema de correos y envíos masivos</div><div class="tl-desc">Correo configurado por miembro, plantillas de avisos de clases, eventos y recordatorios automáticos</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">14–18</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">Sub-cuentas</div><div class="tl-title">Snapshot + replica para cada miembro</div><div class="tl-desc">Creación y personalización de las sub-cuentas individuales con landing, CRM y calendario propio para cada uno</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">19–21</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">WhatsApp</div><div class="tl-title">Conexión de número personal por miembro</div><div class="tl-desc">Cada miembro conecta su número de WhatsApp personal o uno destinado para el negocio. Quienes deseen automatización avanzada vía WhatsApp API pueden activarla con un costo adicional de ~$26 USD/mes</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">22–25</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">Automatizaciones</div><div class="tl-title">Flujos de bienvenida y seguimiento</div><div class="tl-desc">Mensajes automáticos de bienvenida a nuevos leads, recordatorios de citas y seguimiento básico por correo</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">26–28</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">Pruebas</div><div class="tl-title">Test completo de todos los flujos</div><div class="tl-desc">Verificación de cada automatización, CRM, landing pages, correos, distribución de leads y calendarios</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot">29</div><div class="tl-connector"></div></div><div class="tl-right"><div class="tl-phase">Ajustes</div><div class="tl-title">Correcciones y detalles finales</div><div class="tl-desc">Revisión con la líder y el equipo, ajustes de contenido y personalización de últimos detalles</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot final">✅ 30</div></div><div class="tl-right"><div class="tl-phase">Entrega Oficial</div><div class="tl-title">Sistema 100% activo + capacitación</div><div class="tl-desc">Entrega completa del ecosistema + sesión de capacitación para la líder y todos los miembros</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO LEGAL -->
+  <div class="legal-card">
+    <div class="legal-header">
+      <div class="legal-icon">⚖️</div>
+      <h2>Aviso Legal Importante — SII Chile</h2>
+    </div>
+    <ul class="legal-list">
+      <li class="legal-item">Todo ingreso generado por servicios digitales, eventos o actividades en Chile <strong>debe declararse ante el Servicio de Impuestos Internos (SII)</strong> — sin excepción.</li>
+      <li class="legal-item">Cada miembro es <strong>responsable individual</strong> de declarar sus propios ingresos. El sistema no reemplaza las obligaciones tributarias personales de ningún participante.</li>
+      <li class="legal-item">Los pagos recibidos vía PayPal, Wise, transferencia bancaria o link de pago <strong>son monitoreados por el SII</strong>. No declararlos puede generar multas retroactivas.</li>
+      <li class="legal-item">Para operar con respaldo legal se recomienda completar el <strong>inicio de actividades en sii.cl</strong> (gratuito, 10 minutos) antes de recibir el primer pago.</li>
+      <li class="legal-item">Si los ingresos son recurrentes y crecientes, se recomienda <strong>constituir una SpA</strong> en registrodeempresasysociedades.cl (gratuito, 1 día hábil).</li>
+    </ul>
+    <p class="legal-note">ℹ️ Esta información es orientativa. Para dudas específicas sobre tu situación tributaria personal, consulta con un contador certificado en Chile antes de iniciar los cobros.</p>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="cta-section">
+    <h2>¿Lista para Construir el Sistema de Comunidad Emprendedores?</h2>
+    <p>El sistema está diseñado, los números están claros y el plan está listo. El siguiente paso es confirmar la participación de los miembros y arrancar con su activo digital.</p>
+    <div class="cta-box">
+      "No están comprando un software. Están construyendo el activo digital que va a centralizar, organizar y escalar su Comunidad Emprendedores — de forma profesional desde el día 1. Todo es escalable, todo es automatizable. Hoy dan el primer paso, mañana el sistema trabaja por ustedes."
+    </div>
+    <div class="cta-buttons">
+      <a href="https://wa.me/56959642049?text=Hola%20Carlos%20estoy%20interesado%20en%20tu%20sistema%20para%20comunidad%20emprendedores%2C%20deseo%20m%C3%A1s%20informaci%C3%B3n" class="btn-wa" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.122 1.523 5.858L.057 23.428a.5.5 0 0 0 .609.61l5.7-1.493A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 0 1-5.001-1.373l-.358-.214-3.724.975.995-3.629-.233-.374A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        Hablar por WhatsApp
+      </a>
+      <a href="mailto:carlosluisgimenezlacruz@outlook.com" class="btn-email">
+        📧 Escribir por Correo
+      </a>
+    </div>
+    <p class="cta-agent">Carlos Luis Giménez — Especialista en Automatizaciones &amp; GHL · +56 9 5964 2049</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Propuesta Confidencial — Carlos Luis Giménez · Especialista en Automatizaciones &amp; GoHighLevel · Abril 2026
+</footer>
+
+</body>
+</html>
